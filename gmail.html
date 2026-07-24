@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrong turn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --line: #26292f;
+    --text: #f2f1ec;
+    --muted: #8b8d93;
+    --accent: #c9a227;
+    --accent-soft: rgba(201, 162, 39, 0.14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: rise 0.8s ease forwards 0.1s;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(36px, 7vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 0.25s;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 40ch;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 0.4s;
+  }
+
+  a.back {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 14px 26px;
+    transition: border-color 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 0.55s;
+  }
+  a.back:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    padding-left: 34px;
+  }
+  a.back:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 16px;
+    background: var(--accent);
+    margin-left: 6px;
+    vertical-align: -2px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="eyebrow">// nothing here</div>
+  <h1>Please go <em>back.</em><span class="cursor"></span></h1>
+  <p>You've wandered somewhere this site doesn't go. Nothing broke — there's just nothing to see.</p>
+  <a class="back" href="index.html">← Back to the site</a>
+
+</body>
+</html>
